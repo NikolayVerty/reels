@@ -185,4 +185,17 @@ window.setT=(sec,t)=>{
  sec.querySelectorAll('[data-pop]').forEach(e=>{const d=t-+e.dataset.pop;const p=B(d/0.6);let sc=d<0?0:p; if(d>0.8) sc=1+0.04*Math.sin((d-0.8)*Math.PI*1.6); e.style.opacity=d<0?0:1;e.style.transform=`scale(${sc})`;});
  sec.querySelectorAll('[data-pulse]').forEach(e=>{const d=t-+e.dataset.pulse;e.style.transform=`translateX(${d>0?Math.abs(Math.sin(d*Math.PI*1.2))*18:0}px)`;});
 };
+</script><script>
+window.setLoop=(sec,t,T)=>{
+ window.setT(sec,99);
+ const a=2*Math.PI*t/T;
+ const g=sec.querySelector('.glow'); if(g) g.style.transform=`translate(${Math.cos(a)*70}px,${Math.sin(a)*70}px)`;
+ const gr=sec.querySelector('.grid'); if(gr){const o=72*t/T; gr.style.backgroundPosition=`${o}px ${o}px`;}
+ sec.querySelectorAll('.yt').forEach((e,i)=>{let x=(t/T*2-0.3-i*0.15)*160-30; if(x>140) x=-60;
+  e.style.backgroundImage=`linear-gradient(100deg,transparent ${x}%,rgba(255,255,255,.6) ${x+8}%,transparent ${x+16}%),linear-gradient(#FFC24B,#FFC24B)`;
+  e.style.backgroundSize='100% 80%, 100% 80%';e.style.backgroundRepeat='no-repeat';e.style.backgroundPosition='0 100%, 0 100%';});
+ sec.querySelectorAll('[data-pulse]').forEach(e=>e.style.transform=`translateX(${(1-Math.cos(a*2))*10}px)`);
+ sec.querySelectorAll('[data-pop]').forEach(e=>e.style.transform=`scale(${1+0.035*Math.sin(a*2)})`);
+ sec.querySelectorAll('.bar.best i').forEach(e=>e.style.filter=`brightness(${1+0.12*(1-Math.cos(a*2))/2})`);
+};
 </script></body></html>
