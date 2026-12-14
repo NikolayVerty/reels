@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFC24B;--yd:#F5A623;--dark:#0F0F12;--g2:#1A1A1F;--g3:#25252C;--muted:rgba(255,255,255,.62);--green:#16A34A;--red:#DC2626;--bg:#F7F7F4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#333;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:120px 110px 150px;display:flex;flex-direction:column;margin-bottom:20px}
+.s.c{justify-content:center}
+.s.c .swipe{margin-top:60px}
+.s.light{background:var(--bg);color:var(--dark)}
+.grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 85% 70% at 60% 30%,#000 25%,transparent 80%)}
+.light .grid{background-image:linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px)}
+.glow{position:absolute;width:760px;height:760px;border-radius:50%;background:rgba(255,194,75,.17);filter:blur(130px);right:-260px;top:-260px}
+.top{position:absolute;top:56px;left:110px;right:110px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:30px;color:var(--muted)}
+.light .top{color:#6B6B75}
+.logo{display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:32px}
+.light .logo{color:var(--dark)}
+.mark{width:52px;height:52px;border-radius:14px;background:var(--y);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800}
+.foot{position:absolute;bottom:56px;left:110px;right:110px;display:flex;justify-content:space-between;font-size:30px;font-weight:700;color:var(--muted)}
+.light .foot{color:#6B6B75}
+.pill{align-self:flex-start;background:rgba(255,194,75,.16);border:2px solid rgba(255,194,75,.4);color:var(--y);font-weight:800;font-size:32px;padding:10px 26px;border-radius:100px;margin-bottom:40px}
+.light .pill{background:var(--y);border-color:var(--y);color:var(--dark)}
+h1{font-size:138px;line-height:1.02;font-weight:800;letter-spacing:-3px}
+h2{font-size:82px;line-height:1.06;font-weight:800;letter-spacing:-2px}
+.yt{background:linear-gradient(var(--y),var(--y)) no-repeat 0 100%/100% 80%;color:var(--dark);padding:0 10px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+p{font-size:42px;line-height:1.4;font-weight:600;color:var(--muted);margin-top:40px}
+.light p{color:#4a4a52}
+p b{color:#fff}.light p b{color:var(--dark)}
+.big{font-size:190px;font-weight:800;letter-spacing:-6px;line-height:1}
+.arrow{color:var(--y)}
+ul.l{margin-top:44px;display:grid;gap:22px}
+ul.l li{list-style:none;font-size:40px;font-weight:600;line-height:1.3;padding-left:58px;position:relative;color:#e9e9ec}
+.light ul.l li{color:#26262c}
+ul.l li::before{content:'';position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:9px;background:var(--y)}
+.panel{background:#fff;color:var(--dark);border-radius:34px;padding:44px 48px;margin-top:auto}
+.bars{display:flex;align-items:flex-end;gap:34px;height:430px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;border-radius:14px 14px 0 0;background:var(--y)}
+.bar.up i{background:#F2A7A7}
+.bar.best i{background:var(--green)}
+.bar b{font-size:40px;font-weight:800;margin-bottom:12px}
+.bar.up b{color:var(--red)}.bar.best b{color:var(--green)}
+.bar span{font-size:30px;font-weight:700;color:#6B6B75;margin-top:14px}
+.cap{font-size:30px;font-weight:700;color:#6B6B75;margin-bottom:28px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:auto}
+.fig{background:var(--g2);border:2px solid rgba(255,255,255,.08);border-radius:28px;padding:36px 34px}
+.fig b{display:block;font-size:66px;font-weight:800;color:var(--y);letter-spacing:-2px;line-height:1}
+.fig span{display:block;font-size:30px;font-weight:600;color:var(--muted);margin-top:14px;line-height:1.3}
+.step{font-size:36px;font-weight:800;color:var(--y);margin-bottom:22px;letter-spacing:1px}
+.light .step{color:var(--yd)}
+.recap{display:grid;gap:20px;margin-top:40px}
+.recap div{display:flex;gap:28px;align-items:center;background:#fff;border-radius:24px;padding:24px 30px;font-size:38px;font-weight:700;color:var(--dark)}
+.recap div i{font-style:normal;flex:none;width:62px;height:62px;border-radius:16px;background:var(--y);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px}
+.kw{display:inline-block;background:var(--y);color:var(--dark);font-size:150px;font-weight:800;padding:10px 50px;border-radius:36px;letter-spacing:-2px;margin:50px 0 10px}
+.swipe{margin-top:auto;font-size:38px;font-weight:800;color:var(--y)}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="s c"><div class="grid"></div><div class="glow"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>кейс</span></div>
+<div class="pill">Автосервис Land Rover · Москва</div>
+<h1>Лид стоил<br>342 ₽.<br>Стал <span class="yt">127 ₽</span></h1>
+<p>Но два месяца было <b>только хуже</b>. Показываю всё по шагам.</p>
+<div class="swipe">Листай →</div>
+<div class="foot"><span>@nikolay_verty</span><span>1/11</span></div></section>
+
+<!-- 2 STAKE -->
+<section class="s light"><div class="grid"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>цена квал. лида</span></div>
+<h2>В мае лид <span style="color:var(--red)">подорожал</span>.<br>В июне — тоже.</h2>
+<p>Большинство на этом месте <b>бросают карты</b>. Мы продолжили.</p>
+<div class="panel"><div class="cap">Цена квал. лида по CRM, ₽</div>
+<div class="bars">
+<div class="bar"><b>342</b><i style="height:79%"></i><span>апр</span></div>
+<div class="bar up"><b>433</b><i style="height:100%"></i><span>май</span></div>
+<div class="bar up"><b>387</b><i style="height:89%"></i><span>июн</span></div>
+<div class="bar best"><b>123</b><i style="height:28%"></i><span>июл</span></div>
+<div class="bar best"><b>127</b><i style="height:29%"></i><span>авг</span></div>
+</div></div>
+<div class="foot"><span>@nikolay_verty</span><span>2/11</span></div></section>
+
+<!-- 3 TASK -->
+<section class="s"><div class="grid"></div><div class="glow"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>апрель 2025</span></div>
+<div class="step">С ЧЕГО НАЧАЛИ</div>
+<h2>Сервис по&nbsp;Land&nbsp;Rover.<br>Задача — <span class="yt">вся Москва</span></h2>
+<p>Охват и узнаваемость по городу. Больше новых клиентов — и чтобы старые возвращались.</p>
+<div class="figs"><div class="fig"><b>119</b><span>квал. лидов в апреле</span></div><div class="fig"><b>342 ₽</b><span>цена одного лида</span></div></div>
+<div class="foot"><span>@nikolay_verty</span><span>3/11</span></div></section>
+
+<!-- 4 STYLE + PHOTO -->
+<section class="s c"><div class="grid"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>шаг 1</span></div>
+<div class="step">ШАГ 1 · УПАКОВКА</div>
+<h2>Карточка должна выглядеть как <span class="yt">бренд</span></h2>
+<ul class="l">
+<li>Логотип, цвета, шрифты — с нуля</li>
+<li>Единый дизайн историй и товаров</li>
+<li>ТЗ на фотосессию: вход, фасад, интерьер, процесс работ, видео</li>
+<li>Каждое фото — с метатегами и водяным знаком</li></ul>
+<div class="foot"><span>@nikolay_verty</span><span>4/11</span></div></section>
+
+<!-- 5 PRICE -->
+<section class="s c light"><div class="grid"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>шаг 2</span></div>
+<div class="step">ШАГ 2 · ПРАЙС</div>
+<h2>Каждая услуга в прайсе — ещё один <span class="yt">запрос</span>, по которому тебя найдут</h2>
+<p>Собрали прайс с ключевыми словами внутри. И продолжаем расширять: <b>больше услуг с ключами — больше показов.</b></p>
+<div class="foot"><span>@nikolay_verty</span><span>5/11</span></div></section>
+
+<!-- 6 REVIEWS -->
+<section class="s"><div class="grid"></div><div class="glow"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>шаг 3</span></div>
+<div class="step">ШАГ 3 · ОТЗЫВЫ</div>
+<h2>Отзывы не ждём. <span class="yt">Собираем</span></h2>
+<ul class="l">
+<li>Скрипты для сотрудников: как попросить отзыв</li>
+<li>Рассылки клиентам после ремонта</li>
+<li>Отвечаем в тот же день — с ключевыми словами</li></ul>
+<div class="figs"><div class="fig"><b>5,0 ★</b><span>рейтинг держится все 5 месяцев</span></div><div class="fig"><b>в тот же день</b><span>отвечаем на каждый отзыв</span></div></div>
+<div class="foot"><span>@nikolay_verty</span><span>6/11</span></div></section>
+
+<!-- 7 ADS -->
+<section class="s c"><div class="grid"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>шаг 4</span></div>
+<div class="step">ШАГ 4 · РЕКЛАМА</div>
+<h2>Реклама — только когда карточку <span class="yt">не стыдно</span> показать</h2>
+<ul class="l">
+<li>Реклама в Яндекс Бизнесе + товарная витрина</li>
+<li>20 новых объявлений</li>
+<li>Профиль в Яндекс Услугах — ещё один канал внутри Яндекса</li></ul>
+<div class="foot"><span>@nikolay_verty</span><span>7/11</span></div></section>
+
+<!-- 8 ANALYTICS -->
+<section class="s c light"><div class="grid"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>шаг 5</span></div>
+<div class="step">ШАГ 5 · АНАЛИТИКА</div>
+<h2>Без подменного номера ты <span class="yt">не знаешь</span>, что работает</h2>
+<p>Подменный номер ловит каждый звонок с карт. UTM-метки и Метрика показывают, какое объявление привело на сайт. <b>Поэтому решения — по цифрам, а не по ощущениям.</b></p>
+<div class="foot"><span>@nikolay_verty</span><span>8/11</span></div></section>
+
+<!-- 9 RESULT -->
+<section class="s"><div class="grid"></div><div class="glow"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>апрель → август</span></div>
+<div class="step">РЕЗУЛЬТАТ ЗА 5 МЕСЯЦЕВ</div>
+<h2>Лидов в месяц:<br>119 <span class="arrow">→</span> <span class="yt">331</span></h2>
+<div class="figs">
+<div class="fig"><b>959</b><span>квал. лидов за 5 месяцев</span></div>
+<div class="fig"><b>2 503</b><span>целевых действия</span></div>
+<div class="fig"><b>127 ₽</b><span>цена лида в августе (было 342 ₽)</span></div>
+<div class="fig"><b>+3</b><span>новые карточки: Tank, Haval, детейлинг</span></div></div>
+<div class="foot"><span>@nikolay_verty</span><span>9/11</span></div></section>
+
+<!-- 10 RECAP -->
+<section class="s light"><div class="grid"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>сохрани</span></div>
+<h2>5 шагов, которые <span class="yt">снизили лид в&nbsp;2,7&nbsp;раза</span></h2>
+<div class="recap">
+<div><i>1</i>Упаковка: стиль и фото</div>
+<div><i>2</i>Прайс с ключами</div>
+<div><i>3</i>Сбор отзывов и ответы</div>
+<div><i>4</i>Реклама в Бизнесе и Услугах</div>
+<div><i>5</i>Подменный номер и Метрика</div></div>
+<p style="margin-top:34px">И главное: <b>не бросать на 2-м месяце.</b></p>
+<div class="foot"><span>@nikolay_verty</span><span>10/11</span></div></section>
+
+<!-- 11 CTA -->
+<section class="s c"><div class="grid"></div><div class="glow"></div>
+<div class="top"><div class="logo"><div class="mark">360</div>360-digital</div><span>тебе</span></div>
+<h2>Проверь свою карточку по этим шагам</h2>
+<p>Напиши в комментариях слово</p>
+<div class="kw">КАРТЫ</div>
+<p style="margin-top:20px">— пришлю чек-лист карточки в директ.</p>
+<div class="foot"><span>@nikolay_verty</span><span>11/11</span></div></section>
+</body></html>
