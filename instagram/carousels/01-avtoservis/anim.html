@@ -198,4 +198,22 @@ window.setLoop=(sec,t,T)=>{
  sec.querySelectorAll('[data-pop]').forEach(e=>e.style.transform=`scale(${1+0.035*Math.sin(a*2)})`);
  sec.querySelectorAll('.bar.best i').forEach(e=>e.style.filter=`brightness(${1+0.12*(1-Math.cos(a*2))/2})`);
 };
+</script><script>
+window.buildEnd=(sec)=>{let m=0;const r=(sel,k,d)=>sec.querySelectorAll(`[${sel}]`).forEach(e=>m=Math.max(m,+e.getAttribute(sel)+d));
+ r('data-up',0,0.6);r('data-hl',0,0.7);r('data-grow',0,0.8);r('data-count',0,1.2);r('data-pop',0,0.6);return m;};
+window.setCycle=(sec,t,T,B,R)=>{
+ const hold=t>=B&&t<T-R;
+ if(t<B) window.setT(sec,t); else if(hold) window.setT(sec,99); else window.setT(sec,B*(T-t)/R);
+ const a=2*Math.PI*t/T;
+ const g=sec.querySelector('.glow'); if(g) g.style.transform=`translate(${Math.cos(a)*70}px,${Math.sin(a)*70}px)`;
+ const gr=sec.querySelector('.grid'); if(gr){const o=72*t/T; gr.style.backgroundPosition=`${o}px ${o}px`;}
+ if(hold){const h=(t-B)/(T-R-B);
+  sec.querySelectorAll('.yt').forEach((e,i)=>{const x=(h*1.6-i*0.12)*170-40;
+   e.style.backgroundImage=`linear-gradient(100deg,transparent ${x}%,rgba(255,255,255,.55) ${x+8}%,transparent ${x+16}%),linear-gradient(#FFC24B,#FFC24B)`;
+   e.style.backgroundSize='100% 80%, 100% 80%';e.style.backgroundRepeat='no-repeat';e.style.backgroundPosition='0 100%, 0 100%';});
+  const w=Math.sin(Math.PI*h);
+  sec.querySelectorAll('[data-pulse]').forEach(e=>e.style.transform=`translateX(${Math.abs(Math.sin(h*Math.PI*3))*16}px)`);
+  sec.querySelectorAll('[data-pop]').forEach(e=>e.style.transform=`scale(${1+0.04*Math.sin(h*Math.PI*4)*w})`);
+ } else sec.querySelectorAll('.yt').forEach(e=>{e.style.backgroundImage='';});
+};
 </script></body></html>
