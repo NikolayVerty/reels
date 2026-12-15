@@ -203,7 +203,7 @@ window.buildEnd=(sec)=>{let m=0;const r=(sel,k,d)=>sec.querySelectorAll(`[${sel}
  r('data-up',0,0.6);r('data-hl',0,0.7);r('data-grow',0,0.8);r('data-count',0,1.2);r('data-pop',0,0.6);return m;};
 window.setCycle=(sec,t,T,B,R)=>{
  const hold=t>=B&&t<T-R;
- if(t<B) window.setT(sec,t); else if(hold) window.setT(sec,99); else window.setT(sec,B*(T-t)/R);
+ if(t<B) window.setT(sec,t); else if(hold) window.setT(sec,99); else window.setT(sec,B*(T-0.25-t)/(R-0.25)-0.01);
  const a=2*Math.PI*t/T;
  const g=sec.querySelector('.glow'); if(g) g.style.transform=`translate(${Math.cos(a)*70}px,${Math.sin(a)*70}px)`;
  const gr=sec.querySelector('.grid'); if(gr){const o=72*t/T; gr.style.backgroundPosition=`${o}px ${o}px`;}
